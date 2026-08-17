@@ -47,6 +47,8 @@ void default_handler(void)
 extern uint32_t _etext, _sdata, _edata, _sbss, _ebss;
 void main(void);
 
+extern void __libc_init_array(void);
+
 void reset_handler(void)
 {
   // Copy .data from FLASH to SRAM
@@ -68,5 +70,6 @@ void reset_handler(void)
     bss[i] = 0;
   }
   
+  __libc_init_array();
   main();
 }

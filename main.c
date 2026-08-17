@@ -1,6 +1,8 @@
 #include <stdint.h>
+#include <stdio.h>
+#include "usart.h"
 #include "stm32f4xx.h"
-
+//https://kleinembedded.com/stm32-without-cubeide-part-4-cmake-fpu-and-stm32-libraries/
 #define LED_PIN 5
 
 volatile uint32_t ticks;
@@ -108,9 +110,14 @@ void main(void)
 
   GPIOA->MODER |= (1 << GPIO_MODER_MODER5_Pos);
   
+  usart_init(USART2);
+
   while (1)
   {
     GPIOA->ODR ^= (1 << LED_PIN);
+    printf("Bare metal STM32F4 running with C11 standard and printf support!\r\n");
+    printf("Hello World!\r\n");
     delay_ms(500);
+
   }
 }
